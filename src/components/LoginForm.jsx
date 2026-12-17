@@ -1,0 +1,7 @@
+import { useState } from 'react'
+import LoadingIndicator from './LoadingIndicator'
+export default function LoginForm({ onSubmit, isSubmitting }) {
+  const [username, setUsername] = useState(''); const [password, setPassword] = useState(''); const [showPassword, setShowPassword] = useState(false)
+  const submit = async (event) => { event.preventDefault(); await onSubmit({ username, password, clearPassword: () => setPassword('') }) }
+  return <form onSubmit={submit}><div className="field"><label htmlFor="username">Username</label><input id="username" name="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} disabled={isSubmitting} required /></div><div className="field"><label htmlFor="password">Password</label><div className="password-field"><input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} disabled={isSubmitting} required /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} disabled={isSubmitting}>{showPassword ? 'Hide' : 'Show'}</button></div></div><button className="primary-button" type="submit" disabled={isSubmitting}>{isSubmitting ? <LoadingIndicator /> : 'Sign in'}</button></form>
+}
