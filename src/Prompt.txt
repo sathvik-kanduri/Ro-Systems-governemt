@@ -20,10 +20,10 @@ Do not create a separate authentication system or user database.
 
 - Government portal: http://localhost:5000
 - Government login page: http://localhost:5000/login
-- Sunwat frontend: http://localhost:5173
-- Sunwat backend: http://localhost:8090/api/v1
-- Sunwat SSO initiation: http://localhost:5173/auth/sso/start
-- Sunwat SSO callback: http://localhost:5173/auth/callback
+- Sunwat frontend: https://www.sunwatsolutions.com/ro_ecosystem/
+- Sunwat backend: https://api.sunwatsolutions.com/api/v1
+- Sunwat SSO initiation: https://www.sunwatsolutions.com/ro_ecosystem/auth/sso/start
+- Sunwat SSO callback: https://www.sunwatsolutions.com/ro_ecosystem/auth/callback
 
 ### Future production environment
 
@@ -71,7 +71,7 @@ Do not use official government branding or logos without supplied assets and aut
 
 When the user clicks Login, navigate the current browser tab to:
 
-http://localhost:5173/auth/sso/start
+https://www.sunwatsolutions.com/ro_ecosystem/auth/sso/start
 
 Do not directly authenticate the user from the landing page before an SSO transaction has been created.
 
@@ -129,7 +129,7 @@ The government portal's responsibility ends after successfully redirecting the b
 
 Use the following expected endpoint:
 
-POST http://localhost:8090/api/v1/sso/login
+POST https://api.sunwatsolutions.com/api/v1/sso/login
 
 Headers:
 
@@ -152,7 +152,7 @@ Example successful response:
 
 ```json
 {
-  "redirect_url": "http://localhost:5173/auth/callback?code=TEMPORARY_CODE&state=ORIGINAL_STATE",
+  "redirect_url": "https://www.sunwatsolutions.com/ro_ecosystem/auth/callback?code=TEMPORARY_CODE&state=ORIGINAL_STATE",
   "expires_in": 60
 }
 ```
@@ -345,10 +345,10 @@ Do not add registration, role selection, password reset or user-management funct
 For a new Vite application, create an .env.example file containing:
 
 ```env
-VITE_API_BASE_URL=http://localhost:8090/api/v1
-VITE_SUNWAT_FRONTEND_URL=http://localhost:5173
-VITE_SSO_START_URL=http://localhost:5173/auth/sso/start
-VITE_SSO_CALLBACK_URL=http://localhost:5173/auth/callback
+VITE_API_BASE_URL=https://api.sunwatsolutions.com/api/v1
+VITE_SUNWAT_FRONTEND_URL=https://www.sunwatsolutions.com/ro_ecosystem/
+VITE_SSO_START_URL=https://www.sunwatsolutions.com/ro_ecosystem/auth/sso/start
+VITE_SSO_CALLBACK_URL=https://www.sunwatsolutions.com/ro_ecosystem/auth/callback
 VITE_APP_ENV=development
 ```
 
